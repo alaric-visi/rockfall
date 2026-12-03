@@ -100,8 +100,9 @@ const syncControls = bindControls(game, save, {
 
 const director = new AudioDirector(game);
 
-// Browsers only start or resume audio after a user gesture; keep listening so a suspended
-// context (e.g. if the first gesture wasn't accepted, or the OS interrupted audio) always recovers.
+// Start audio immediately when the browser permits autoplay; otherwise keep listening on user
+// gestures so a suspended context always resumes on the first click, tap or keypress.
+ensureAudio();
 const unlock = (): void => {
   ensureAudio();
 };
