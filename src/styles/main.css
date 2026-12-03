@@ -357,6 +357,20 @@ body.colour-blind .hud .low b {
 .panel--levels {
   width: min(760px, 100%);
 }
+.world-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 4px 0 8px;
+}
+.world-jump .world-jump-btn {
+  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  width: auto;
+}
 .level-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));

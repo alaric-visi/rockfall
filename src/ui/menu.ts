@@ -451,28 +451,54 @@ export class Menu {
       );
     });
     const focusIndex = game.save.continueIndex(game.levels);
+    const sections = WORLDS.map((world, wi) => {
+      const own = game.levels.filter((l) => l.world === wi);
+      const got = own.reduce((n, l) => n + starCount(game.save.stars(l.id)), 0);
+      return h(
+        'section',
+        { class: 'world-group', 'aria-label': world.def.name },
+        h(
+          'header',
+          { class: 'world-head' },
+          h('span', { class: 'world-num' }, `World ${wi + 1}`),
+          h('span', { class: 'world-name' }, world.def.name),
+          h('span', { class: 'world-stars' }, `★ ${got} / ${own.length * 3}`),
+        ),
+        h('p', { class: 'world-blurb' }, world.def.blurb),
+        h('div', { class: 'level-grid' }, ...own.map((l) => cards[game.levels.indexOf(l)]!)),
+      );
+    });
+    const worldJump = h(
+      'nav',
+      { class: 'world-jump', 'aria-label': 'Jump to world' },
+      ...WORLDS.map((world, wi) =>
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'world-jump-btn',
+            'data-key': `world-${wi}`,
+            onclick: () => {
+              const section = sections[wi];
+              if (!section) return;
+              section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              const firstUnlocked = section.querySelector<HTMLButtonElement>(
+                'button.card-main:not(:disabled)',
+              );
+              firstUnlocked?.focus({ preventScroll: true });
+            },
+          },
+          `${wi + 1} · ${world.def.name}`,
+        ),
+      ),
+    );
     const panel = this.panel(
       'Select level',
       'panel--levels',
       h('h2', {}, 'Select level'),
       h('div', { class: 'menu-row' }, this.backButton()),
-      ...WORLDS.map((world, wi) => {
-        const own = game.levels.filter((l) => l.world === wi);
-        const got = own.reduce((n, l) => n + starCount(game.save.stars(l.id)), 0);
-        return h(
-          'section',
-          { class: 'world-group', 'aria-label': world.def.name },
-          h(
-            'header',
-            { class: 'world-head' },
-            h('span', { class: 'world-num' }, `World ${wi + 1}`),
-            h('span', { class: 'world-name' }, world.def.name),
-            h('span', { class: 'world-stars' }, `★ ${got} / ${own.length * 3}`),
-          ),
-          h('p', { class: 'world-blurb' }, world.def.blurb),
-          h('div', { class: 'level-grid' }, ...own.map((l) => cards[game.levels.indexOf(l)]!)),
-        );
-      }),
+      worldJump,
+      ...sections,
       h('div', { class: 'menu-row' }, this.backButton()),
     );
     panel.querySelector(`[data-key="level-${focusIndex}"]`)?.setAttribute('data-autofocus', '');
