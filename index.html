@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rockfall: a boulder-and-diamond cave puzzler for the browser, in the spirit of the 8-bit classics."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rockfall" />
+    <meta
+      property="og:description"
+      content="A boulder-and-diamond cave puzzler: 35 levels across five worlds, a level editor, and three stars to earn on every level."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Rockfall</title>
+  </head>
+  <body>
+    <main class="cabinet">
+      <header class="marquee">
+        <h1>Rockfall</h1>
+        <small>a boulder-and-diamond puzzler</small>
+      </header>
+      <div class="hud" aria-live="off">
+        <span>Level <b id="hLevel">1</b></span>
+        <span id="hGemWrap">Diamonds <b id="hGems">0/0</b></span>
+        <span>Score <b id="hScore">0</b></span>
+        <span id="hTimeWrap">Time <b id="hTime">0</b></span>
+        <span>Lives <b id="hLives">3</b></span>
+        <span id="hItemsWrap" hidden>Items <b id="hItems"></b></span>
+      </div>
+      <div class="screen">
+        <canvas id="game" width="840" height="480" aria-label="Rockfall game screen"></canvas>
+        <div class="menu" id="menu" hidden></div>
+      </div>
+      <div class="controls">
+        <span id="hint"
+          >Arrows / WASD move · Space dynamite · M map · P pause · R restart · F fullscreen</span
+        >
+        <span class="controls-btns">
+          <button id="btnLevels" type="button">Levels</button>
+          <button id="btnQuit" type="button">Menu</button>
+          <button id="btnMap" type="button">Map (M)</button>
+          <button id="btnPause" type="button">Pause (P)</button>
+          <button id="btnRestart" type="button">Restart (R)</button>
+          <button id="btnSound" type="button">SFX: On</button>
+          <button id="btnMusic" type="button">Music: On</button>
+          <button id="btnFullscreen" type="button">Fullscreen (F)</button>
+        </span>
+      </div>
+      <div class="pad" id="pad">
+        <div class="col"><button type="button" data-d="left" aria-label="Left">◀</button></div>
+        <div class="col">
+          <button type="button" data-d="up" aria-label="Up">▲</button>
+          <button type="button" data-d="down" aria-label="Down">▼</button>
+        </div>
+        <div class="col"><button type="button" data-d="right" aria-label="Right">▶</button></div>
+        <div class="col">
+          <button type="button" class="pad-action" data-action aria-label="Light dynamite">
+            ✱
+          </button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
